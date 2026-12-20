@@ -180,11 +180,13 @@ CODE,
 ];
 
 $targets = [
-    'C#' => [['HttpClient', 'https://learn.microsoft.com/de-de/dotnet/api/system.net.http.httpclient'], ['ASP Web-API', 'https://asp.net/web-api']],
-    'Java' => [['Apache', 'https://hc.apache.org/index.html'], ['Spring', 'https://spring.io/']],
-    'TypeScript' => [['Fetch', 'https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API'], ['NestJS', 'https://nestjs.com/']],
+    'C#' => [['RestSharp', 'https://restsharp.dev/'], ['ASP.NET Core', 'https://learn.microsoft.com/en-us/aspnet/core/web-api/']],
+    'Go' => [['net/http', 'https://pkg.go.dev/net/http'], ['net/http', 'https://pkg.go.dev/net/http']],
+    'Java' => [['Apache HttpClient', 'https://hc.apache.org/index.html'], ['Spring', 'https://spring.io/']],
     'PHP' => [['Guzzle', 'https://docs.guzzlephp.org/en/stable/'], ['Symfony', 'https://symfony.com/']],
     'Python' => [['Requests', 'https://requests.readthedocs.io/en/latest/'], ['FastAPI', 'https://fastapi.tiangolo.com/']],
+    'Rust' => [['reqwest', 'https://docs.rs/reqwest'], ['axum', 'https://github.com/tokio-rs/axum']],
+    'TypeScript' => [['Fetch', 'https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API'], ['NestJS', 'https://nestjs.com/']],
 ];
 ?>
 
@@ -235,12 +237,12 @@ $targets = [
       <div class="column">
         <h2 class="title is-4">Built for Modern Teams</h2>
         <div class="content">
-          <p>Our code generator uses proven technology to generate fully type-safe client/server pairs across the most popular ecosystems. From C# to TypeScript, we've got you covered.</p>
+          <p>The SDKgen code generator turns a TypeAPI specification into type-safe client SDKs and server stubs, which build on established libraries and frameworks of each ecosystem.</p>
           <ul>
-            <li>SDK Generation</li>
-            <li>API Discovery</li>
-            <li>Type Safety</li>
-            <li>Performance</li>
+            <li>Client SDK generation</li>
+            <li>Server stub generation</li>
+            <li>Typed request and response models</li>
+            <li>Typed error handling</li>
           </ul>
         </div>
       </div>
