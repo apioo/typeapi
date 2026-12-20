@@ -24,6 +24,8 @@ class Specification extends ControllerAbstract
         $data = [
             'method' => explode('::', __METHOD__),
             'title' => 'Specification | TypeAPI',
+            'description' => 'The TypeAPI specification: how to describe operations, arguments, errors, type definitions and security of a REST API in JSON.',
+            'keywords' => 'TypeAPI specification, REST API, JSON format, operations, arguments, exceptions, security, TypeSchema',
         ];
 
         $templateFile = __DIR__ . '/../../resources/template/specification.php';

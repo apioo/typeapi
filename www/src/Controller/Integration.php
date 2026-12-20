@@ -45,6 +45,8 @@ class Integration extends ControllerAbstract
         $data = [
             'method' => explode('::', __METHOD__),
             'title' => 'Integration | TypeAPI',
+            'description' => 'Examples of generated client SDKs and server stubs for TypeScript, PHP, Python, C#, Java, Go and Rust, based on one TypeAPI specification.',
+            'keywords' => 'TypeAPI integration, client SDK, server stub, code examples, TypeScript, PHP, Python, C#, Java, Go, Rust',
             'clientTypes' => $clientTypes,
             'serverTypes' => $serverTypes,
         ];
@@ -62,13 +64,18 @@ class Integration extends ControllerAbstract
             throw new BadRequestException('Provided an invalid type');
         }
 
+        $typeName = TypeName::getDisplayName($type);
+        $subject = str_starts_with($type, 'server-') ? 'server stub' : 'client SDK';
+
         $data = [
-            'title' => TypeName::getDisplayName($type) . ' SDK Integration | TypeAPI',
+            'title' => $typeName . ' SDK Integration | TypeAPI',
+            'description' => 'How to integrate the ' . str_replace([' Client', ' Server'], '', $typeName) . ' ' . $subject . ' generated from a TypeAPI specification into your project.',
+            'keywords' => 'TypeAPI, ' . $typeName . ', ' . $subject . ', code generation, integration',
             'method' => explode('::', __METHOD__),
             'parameters' => ['type' => $type],
             'type' => $type,
-            'typeName' => TypeName::getDisplayName($type),
-            'description' => file_get_contents(__DIR__ . '/../../resources/template/integration/' . $type . '.html'),
+            'typeName' => $typeName,
+            'content' => file_get_contents(__DIR__ . '/../../resources/template/integration/' . $type . '.html'),
         ];
 
         $templateFile = __DIR__ . '/../../resources/template/integration/detail.php';

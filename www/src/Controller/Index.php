@@ -49,6 +49,8 @@ class Index extends ControllerAbstract
         $data = [
             'method' => explode('::', __METHOD__),
             'title' => 'OpenAPI alternative for type-safe code generation | TypeAPI',
+            'description' => 'TypeAPI is an OpenAPI alternative: a JSON format to describe REST APIs and generate type-safe client SDKs and server stubs.',
+            'keywords' => 'TypeAPI, OpenAPI alternative, REST API, API description, code generation, type-safe, client SDK, server stub',
             'examples' => $examples
         ];
 

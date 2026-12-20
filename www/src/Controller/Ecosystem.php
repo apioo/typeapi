@@ -24,6 +24,8 @@ class Ecosystem extends ControllerAbstract
         $data = [
             'method' => explode('::', __METHOD__),
             'title' => 'Ecosystem | TypeAPI',
+            'description' => 'Tools around TypeAPI: TypeSchema, SDKgen, TypeHub, CLI, Docker image, GitHub Action and model libraries for many languages.',
+            'keywords' => 'TypeAPI tools, TypeSchema, SDKgen, TypeHub, CLI, Docker, GitHub Action, model libraries',
         ];
 
         $templateFile = __DIR__ . '/../../resources/template/ecosystem.php';

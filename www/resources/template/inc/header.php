@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An OpenAPI alternative to describe REST APIs for type-safe code generation.">
-  <meta name="keywords" content="OpenAPI, TypeAPI, REST, API, Code-Generation">
+  <meta name="description" content="<?php echo $description ?? 'An OpenAPI alternative to describe REST APIs for type-safe code generation.'; ?>">
+  <meta name="keywords" content="<?php echo $keywords ?? 'OpenAPI, TypeAPI, REST, API, Code-Generation'; ?>">
   <title><?php echo $title ?? 'TypeAPI'; ?></title>
   <link rel="icon" href="<?php echo $base; ?>/img/favicon.ico">
   <link rel="stylesheet" href="<?php echo $base; ?>/css/app.min.css">

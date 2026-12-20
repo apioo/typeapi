@@ -5,7 +5,7 @@
     <div class="site-narrow">
       <h1 class="title"><?php echo $typeName; ?> Integration</h1>
       <div class="content">
-        <?php echo $description; ?>
+        <?php echo $content; ?>
       </div>
     </div>
   </div>
