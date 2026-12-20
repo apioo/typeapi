@@ -38,7 +38,10 @@ $navigation = [
 <nav class="navbar site-navbar" aria-label="main navigation">
   <div class="container">
     <div class="navbar-brand">
-      <a class="navbar-item has-text-weight-bold is-size-5" href="<?php echo $url; ?>">TypeAPI</a>
+      <a class="navbar-item has-text-weight-bold is-size-5" href="<?php echo $url; ?>">
+        <img class="site-logo" src="<?php echo $base; ?>/img/logo.png" alt="" width="32" height="32">
+        TypeAPI
+      </a>
       <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="site-menu">
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>

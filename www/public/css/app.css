@@ -159,3 +159,10 @@ pre > code {
 .code-file.is-auto pre {
   max-height: 36rem;
 }
+
+.navbar-item img.site-logo {
+  width: 2rem;
+  height: 2rem;
+  max-height: 2rem;
+  border-radius: 50%;
+}
