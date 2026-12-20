@@ -9,7 +9,7 @@ use PSX\Api\GeneratorFactory;
 use PSX\Framework\Controller\ControllerAbstract;
 use PSX\Framework\Http\Writer\Template;
 use PSX\Framework\Loader\ReverseRouter;
-use PSX\Http\Exception\BadRequestException;
+use PSX\Http\Exception\PermanentRedirectException;
 
 class Integration extends ControllerAbstract
 {
@@ -59,26 +59,6 @@ class Integration extends ControllerAbstract
     #[Path('/integration/:type')]
     public function showType(string $type): Template
     {
-        $registry = $this->generatorFactory->factory();
-        if (!in_array($type, $registry->getPossibleTypes())) {
-            throw new BadRequestException('Provided an invalid type');
-        }
-
-        $typeName = TypeName::getDisplayName($type);
-        $subject = str_starts_with($type, 'server-') ? 'server stub' : 'client SDK';
-
-        $data = [
-            'title' => $typeName . ' SDK Integration | TypeAPI',
-            'description' => 'How to integrate the ' . str_replace([' Client', ' Server'], '', $typeName) . ' ' . $subject . ' generated from a TypeAPI specification into your project.',
-            'keywords' => 'TypeAPI, ' . $typeName . ', ' . $subject . ', code generation, integration',
-            'method' => explode('::', __METHOD__),
-            'parameters' => ['type' => $type],
-            'type' => $type,
-            'typeName' => $typeName,
-            'content' => file_get_contents(__DIR__ . '/../../resources/template/integration/' . $type . '.html'),
-        ];
-
-        $templateFile = __DIR__ . '/../../resources/template/integration/detail.php';
-        return new Template($data, $templateFile, $this->reverseRouter);
+        throw new PermanentRedirectException($this->reverseRouter->getUrl([self::class, 'show']));
     }
 }
