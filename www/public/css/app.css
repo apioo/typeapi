@@ -1,105 +1,161 @@
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-  display: inline-block;
-  line-height: 1;
-  text-transform: none;
-  letter-spacing: normal;
-  word-wrap: normal;
-  white-space: nowrap;
-  direction: ltr;
+:root {
+  --bulma-primary-h: 215deg;
+  --bulma-primary-s: 70%;
+  --bulma-primary-l: 36%;
+  --bulma-link-h: 215deg;
+  --bulma-link-s: 70%;
+  --bulma-link-l: 36%;
+  --site-border: #dbdfe4;
+  --site-subtle: #f6f7f9;
+  --site-code: #0d1117;
+  --bulma-link-text: var(--bulma-link);
+  --bulma-code: var(--bulma-text-strong);
 }
 
-.code-glow {
-  box-shadow: 0 0 15px rgba(70, 238, 205, 0.1);
+html {
+  scroll-behavior: smooth;
 }
 
-.glass-panel {
-  background: rgba(22, 27, 34, 0.8);
-  backdrop-filter: blur(8px);
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+main {
+  flex: 1;
 }
 
-::-webkit-scrollbar-track {
-  background: #0B0E14;
+.container {
+  padding-left: .75rem;
+  padding-right: .75rem;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #30363D;
-  border-radius: 4px;
+.site-navbar {
+  border-bottom: 1px solid var(--site-border);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #85948f;
+.site-navbar .navbar-item.is-current {
+  font-weight: 600;
 }
 
-.spec-number {
-  color: #46eecd;
-  font-family: 'JetBrains Mono', monospace;
-  margin-right: 0.75rem;
-  opacity: 0.7;
+.site-footer {
+  border-top: 1px solid var(--site-border);
+  background: var(--site-subtle);
+  font-size: .9rem;
+  padding-bottom: 3rem;
 }
 
-.spec-section {
-  border-bottom: 1px solid #30363D;
-  padding-bottom: 4rem;
-  margin-bottom: 4rem;
+.footer-title {
+  font-weight: 700;
+  margin-bottom: .5rem;
 }
 
-.spec-section:last-child { border-bottom: none; }
-
-code {
-  font-family: 'JetBrains Mono', monospace;
-  background: #21262D;
-  padding: 0.2rem 0.4rem;
-  border-radius: 3px;
-  font-size: 0.9em;
-  color: #58fbda;
+.site-section + .site-section {
+  border-top: 1px solid var(--site-border);
 }
 
-.definition-block {
-  border: 1px solid #30363D;
-  border-radius: 8px;
-  background: #161B22;
-  margin: 1.5rem 0;
+.site-narrow {
+  max-width: 48rem;
 }
 
-.definition-header {
-  background: #1d2026;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid #30363D;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #8B949E;
+/* equal columns must not grow with long code lines */
+.columns > .column {
+  min-width: 0;
 }
 
-.hljs {
-  background: transparent !important;
-  padding: 0 !important;
-  font-family: 'JetBrains Mono', monospace !important;
-  font-size: 14px !important;
-  line-height: 20px !important;
+pre {
+  border-radius: 6px;
 }
 
-.apioo-brand {
-  background-color:#000;
-  text-align: center;
-  color:#eee;
-  padding:24px;
-  font-weight:bold;
+pre:has(> code) {
+  padding: 0;
+  background: var(--site-code);
 }
 
-.apioo-brand a {
-  color:#00d1b2;
-  text-decoration:none;
+pre code.hljs,
+pre > code {
+  display: block;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  color: #c9d1d9;
+}
+
+.code-file {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.code-file figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .5rem 1rem;
+  border: 1px solid var(--site-border);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--site-subtle);
+  font-family: var(--bulma-family-code);
+  font-size: .8rem;
+}
+
+.code-file pre {
+  flex: 1;
+  max-height: 24rem;
+  overflow: auto;
+  border-radius: 0 0 6px 6px;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.entry > :last-child {
+  margin-top: auto;
+}
+
+/* specification */
+
+.spec-toc {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.spec [id] {
+  scroll-margin-top: 1.5rem;
+}
+
+.spec h2 {
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.spec section + section {
+  margin-top: 3rem;
+}
+
+@media screen and (max-width: 768px) {
+  .spec-toc {
+    position: static;
+  }
+}
+
+.spec section > div {
+  margin-top: 2rem;
+}
+
+.box {
+  border: 1px solid var(--site-border);
+  box-shadow: none;
+}
+
+.code-file.is-auto {
+  height: auto;
+}
+
+.code-file.is-auto pre {
+  max-height: 36rem;
 }
