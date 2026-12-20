@@ -21,10 +21,12 @@
                 <li><a href="#return">2.1 Return</a></li>
                 <li><a href="#arguments">2.2 Arguments</a></li>
                 <li><a href="#throws">2.3 Throws</a></li>
+                <li><a href="#properties">2.4 Operation Properties</a></li>
               </ul>
             </li>
             <li><a href="#definitions">3. Definitions</a></li>
             <li><a href="#security">4. Security</a></li>
+            <li><a href="#root">5. Root</a></li>
           </ul>
         </nav>
       </aside>
@@ -33,6 +35,7 @@
         <article class="content spec">
         <h1 class="title">Specification</h1>
         <p class="subtitle">An OpenAPI alternative to describe REST APIs for type-safe code generation.</p>
+        <p class="is-size-7 has-text-grey">Version <?php echo $version; ?> &middot; <a href="https://github.com/apioo/typeapi/blob/main/specification/typeapi.json">typeapi.json</a></p>
 
         <!-- Section 1: Introduction -->
         <section id="intro">
@@ -58,7 +61,7 @@
                     1.2 Non-Goals
                 </h3>
                 <ul>
-                    <li>Describe non JSON payloads i.e. XML or form-encoded.</li>
+                    <li>Model the structure of non JSON payloads i.e. XML or form-encoded, they can only be declared through their content type.</li>
                     <li>Describe every possible API structure and JSON payload.</li>
                     <li>Providing complex JSON validation capabilities.</li>
                 </ul>
@@ -135,7 +138,7 @@
             </p>
             <pre><code class="language-json">{
     "operations": {
-        "getMessage": { ... },
+        "getMessage": { ... }
     },
     "definitions": {
         "TypeA": { ... },
@@ -176,8 +179,14 @@
                     2.1 Return
                 </h3>
                 <p>
-                    Every operation can define a return type. In the above example the operation simply returns a <code>Hello_World</code> object.
+                    Every operation can define a return type. In the above example the operation simply returns a <code>Hello_World</code> object. The status code is <code>200</code> by default and can be changed with the <code>code</code> keyword. If the payload cannot be described by a TypeSchema you can use <code>contentType</code> instead of <code>schema</code>:
                 </p>
+                <pre><code class="language-json">{
+    "return": {
+        "code": 200,
+        "contentType": "text/plain"
+    }
+}</code></pre>
             </div>
             <div id="arguments">
                 <h3>
@@ -233,6 +242,19 @@ Content-Type: application/json
 {
   "message": "Hello"
 }</code></pre>
+                <p>Every argument supports the following keywords:</p>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Keyword</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>in</code></td><td>Location of the value: <code>path</code>, <code>query</code>, <code>header</code> or <code>body</code>.</td></tr>
+                            <tr><td><code>schema</code></td><td>TypeSchema describing the value.</td></tr>
+                            <tr><td><code>contentType</code></td><td>Content type of a payload which cannot be described by a TypeSchema.</td></tr>
+                            <tr><td><code>name</code></td><td>Optional name of the parameter in the path, query or header, by default the key of the argument is used.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>An argument with <code>"in": "path"</code> requires a matching variable in the path, i.e. the path <code>/hello/:id</code> for an argument <code>id</code>.</p>
             </div>
             <div id="throws">
                 <h3>
@@ -287,6 +309,30 @@ Content-Type: application/json
         }
     }
 }</code></pre>
+                <p>
+                    The codes <code>499</code>, <code>599</code> and <code>999</code> are wildcards which can be used to catch all errors.
+                </p>
+            </div>
+            <div id="properties">
+                <h3>
+                    2.4 Operation Properties
+                </h3>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Keyword</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>method</code></td><td>HTTP method, i.e. <code>GET</code> or <code>POST</code>.</td></tr>
+                            <tr><td><code>path</code></td><td>HTTP path, may contain variables like <code>:id</code>.</td></tr>
+                            <tr><td><code>return</code></td><td>The success response.</td></tr>
+                            <tr><td><code>arguments</code></td><td>Map of arguments.</td></tr>
+                            <tr><td><code>throws</code></td><td>List of error responses.</td></tr>
+                            <tr><td><code>description</code></td><td>Short description, used for comments in the generated code.</td></tr>
+                            <tr><td><code>stability</code></td><td><code>0</code> deprecated, <code>1</code> experimental (default), <code>2</code> stable, <code>3</code> legacy.</td></tr>
+                            <tr><td><code>security</code></td><td>List of OAuth scopes required by this operation.</td></tr>
+                            <tr><td><code>authorization</code></td><td>Whether the operation requires authorization, default <code>true</code>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
         <!-- Section 3: Definitions -->
@@ -295,7 +341,7 @@ Content-Type: application/json
                 3. Definitions
             </h2>
             <p>
-                The <code>definitions</code> keyword maps to the <a href="https://app.typehub.cloud/d/typehub/typeschema">TypeSchema</a> specification and represents a map containing Struct types. Those types are then used to describe incoming and outgoing JSON payloads.
+                The <code>definitions</code> keyword maps to the <a href="https://app.typehub.cloud/d/typehub/typeschema">TypeSchema</a> specification and represents a map containing definition types like <code>struct</code>, <code>map</code> and <code>array</code>. Those types are then used to describe incoming and outgoing JSON payloads.
             </p>
         </section>
         <!-- Section 4: Security -->
@@ -309,7 +355,7 @@ Content-Type: application/json
             <div>
                 <div>
                     <h4><code>apiKey</code></h4>
-                    <p>Describes an arbitrary HTTP header containing an access token i.e. <code>X-Api-Key</code> which can be specified with the <code>in</code> and <code>name</code> keyword.</p>
+                    <p>Describes an API key which is passed as HTTP header or query parameter. The <code>in</code> keyword is <code>header</code> or <code>query</code> and <code>name</code> contains the name of the header or parameter i.e. <code>X-Api-Key</code>.</p>
                 </div>
                 <div>
                     <h4><code>httpBasic</code></h4>
@@ -326,7 +372,7 @@ Content-Type: application/json
             </div>
             <pre><code class="language-json">{
     "security": {
-        "type": "httpBearer",
+        "type": "httpBearer"
     },
     "operations": {
         "getMessage": { ... }
@@ -335,6 +381,20 @@ Content-Type: application/json
         "Hello_World": { ... }
     }
 }</code></pre>
+        </section>
+        <!-- Section 5: Root -->
+        <section id="root">
+            <h2>
+                5. Root
+            </h2>
+            <p>
+                A TypeAPI document is a TypeSchema document which additionally supports the following keywords:
+            </p>
+            <ul>
+                <li><code>operations</code> &ndash; map of all operations of the API.</li>
+                <li><code>security</code> &ndash; the default authorization mechanism of the API.</li>
+                <li><code>baseUrl</code> &ndash; optional base URL of the service, if set users of a generated client do not need to provide it.</li>
+            </ul>
         </section>
         </article>
       </div>

@@ -6,11 +6,14 @@
       <div class="column is-5">
         <p class="has-text-weight-bold mb-2">TypeAPI</p>
         <p>A specification to describe REST APIs for type-safe code generation.</p>
+        <p class="mt-3">Specification version <?php echo $version; ?></p>
         <p class="mt-3">Part of the <a href="https://apioo.de">Apioo-Project</a></p>
       </div>
       <div class="column">
         <p class="footer-title">Specification</p>
         <ul>
+          <li><a href="<?php echo $router->getAbsolutePath([\App\Controller\GettingStarted::class, 'show']); ?>">Getting Started</a></li>
+          <li><a href="<?php echo $router->getAbsolutePath([\App\Controller\Migration::class, 'show']); ?>">Migrating from OpenAPI</a></li>
           <li><a href="https://app.typehub.cloud/d/typehub/typeapi">TypeAPI</a></li>
           <li><a href="https://github.com/apioo/typeapi/blob/main/specification/typeapi.json">TypeAPI (GitHub)</a></li>
           <li><a href="https://app.typehub.cloud/d/typehub/typeschema">TypeSchema</a></li>

@@ -8,9 +8,22 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     document.querySelectorAll('[data-tabs]').forEach(function (tabs) {
+        // open the tab which is referenced by the url fragment, i.e. /integration#java
+        var activate = function () {
+            tabs.querySelectorAll('[data-tab]').forEach(function (link) {
+                if ('#' + link.dataset.tab === location.hash) {
+                    link.click();
+                    tabs.scrollIntoView();
+                }
+            });
+        };
+        window.addEventListener('hashchange', activate);
+        setTimeout(activate);
+
         tabs.querySelectorAll('[data-tab]').forEach(function (link) {
             link.addEventListener('click', function (event) {
                 event.preventDefault();
+                history.replaceState(null, '', '#' + link.dataset.tab);
                 tabs.querySelectorAll('[data-tab]').forEach(function (other) {
                     other.parentElement.classList.toggle('is-active', other === link);
                 });

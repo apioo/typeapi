@@ -7,9 +7,13 @@
   <meta name="keywords" content="<?php echo $keywords ?? 'OpenAPI, TypeAPI, REST, API, Code-Generation'; ?>">
   <title><?php echo $title ?? 'TypeAPI'; ?></title>
   <link rel="icon" href="<?php echo $base; ?>/img/favicon.ico">
-  <link rel="stylesheet" href="<?php echo $base; ?>/css/app.min.css">
+  <link rel="stylesheet" href="<?php echo $base; ?>/css/app.min.css?v=<?php echo filemtime(__DIR__ . '/../../../public/css/app.min.css'); ?>">
+<?php if (empty($noindex)): ?>
   <link rel="canonical" href="<?php echo $router->getUrl($method, isset($parameters) ? (array) $parameters : []); ?>">
-  <script defer src="<?php echo $base; ?>/js/app.min.js"></script>
+<?php else: ?>
+  <meta name="robots" content="noindex">
+<?php endif; ?>
+  <script defer src="<?php echo $base; ?>/js/app.min.js?v=<?php echo filemtime(__DIR__ . '/../../../public/js/app.min.js'); ?>"></script>
 <?php if (isset($js) && is_array($js)): ?>
 <?php foreach ($js as $link): ?><script src="<?php echo $link; ?>"></script>
 <?php endforeach; ?>
@@ -29,10 +33,13 @@
 </head>
 <body>
 <?php
+$version = require __DIR__ . '/version.php';
 $navigation = [
+    'Getting Started' => \App\Controller\GettingStarted::class,
     'Specification' => \App\Controller\Specification::class,
-    'Ecosystem' => \App\Controller\Ecosystem::class,
     'Integration' => \App\Controller\Integration::class,
+    'From OpenAPI' => \App\Controller\Migration::class,
+    'Ecosystem' => \App\Controller\Ecosystem::class,
 ];
 ?>
 <nav class="navbar site-navbar" aria-label="main navigation">

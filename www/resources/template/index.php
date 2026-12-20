@@ -71,6 +71,28 @@ CODE,
         }
       }
     }
+  },
+  "definitions": {
+    "Todos": {
+      "type": "struct",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "schema": {
+            "type": "reference",
+            "target": "Todo"
+          }
+        }
+      }
+    },
+    "Todo": {
+      "type": "struct",
+      "properties": {
+        "title": {
+          "type": "string"
+        }
+      }
+    }
   }
 }
 CODE,
@@ -108,6 +130,27 @@ CODE,
         }
       }
     }
+  },
+  "definitions": {
+    "Todo": {
+      "type": "struct",
+      "properties": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "Message": {
+      "type": "struct",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
   }
 }
 CODE,
@@ -132,13 +175,39 @@ CODE,
     "getMessage": {
       "method": "GET",
       "path": "/hello/world",
-      "throws": [{
-        "code": 500,
+      "return": {
         "schema": {
           "type": "reference",
-          "target": "Error"
+          "target": "HelloWorld"
         }
-      }]
+      },
+      "throws": [
+        {
+          "code": 500,
+          "schema": {
+            "type": "reference",
+            "target": "Error"
+          }
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "HelloWorld": {
+      "type": "struct",
+      "properties": {
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "Error": {
+      "type": "struct",
+      "properties": {
+        "message": {
+          "type": "string"
+        }
+      }
     }
   }
 }
@@ -161,11 +230,70 @@ CODE,
   "operations": {
     "todo.create": {
       "method": "POST",
-      "path": "/todo"
+      "path": "/todo",
+      "arguments": {
+        "payload": {
+          "in": "body",
+          "schema": {
+            "type": "reference",
+            "target": "Todo"
+          }
+        }
+      },
+      "return": {
+        "schema": {
+          "type": "reference",
+          "target": "Message"
+        }
+      }
     },
     "product.create": {
       "method": "POST",
-      "path": "/product"
+      "path": "/product",
+      "arguments": {
+        "payload": {
+          "in": "body",
+          "schema": {
+            "type": "reference",
+            "target": "Product"
+          }
+        }
+      },
+      "return": {
+        "schema": {
+          "type": "reference",
+          "target": "Message"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Todo": {
+      "type": "struct",
+      "properties": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "Product": {
+      "type": "struct",
+      "properties": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "Message": {
+      "type": "struct",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
     }
   }
 }
@@ -197,9 +325,10 @@ $targets = [
       <p class="subtitle is-5 mt-2">A JSON format to describe REST APIs. Clean syntax, human-readable, and developer-first.</p>
       <div class="buttons">
         <a class="button is-link" href="<?php echo $specification; ?>">View Specification</a>
+        <a class="button" href="<?php echo $router->getAbsolutePath([\App\Controller\GettingStarted::class, 'show']); ?>">Getting Started</a>
         <a class="button" href="https://sandbox.sdkgen.app">Try Generator</a>
       </div>
-      <p class="is-size-7 has-text-grey">Version 0.1</p>
+      <p class="is-size-7 has-text-grey">Version <?php echo $version; ?></p>
     </div>
   </div>
 </section>
@@ -273,7 +402,7 @@ $targets = [
     <h2 class="title is-4">Ready to build better APIs?</h2>
     <p class="mb-4">Join the ecosystem of tools designed for the next generation of type-safe backend development.</p>
     <div class="buttons">
-      <a class="button is-link" href="<?php echo $specification; ?>">Get Started</a>
+      <a class="button is-link" href="<?php echo $router->getAbsolutePath([\App\Controller\GettingStarted::class, 'show']); ?>">Get Started</a>
       <a class="button" href="https://discord.gg/eMrMgwsc6e">Discord Community</a>
     </div>
   </div>

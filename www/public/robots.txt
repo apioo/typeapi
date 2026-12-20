@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://typeapi.org/sitemap.xml
